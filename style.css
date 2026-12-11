@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #1b1d24;
+  --muted: #5c6070;
+  --accent: #2f6bff;
+  --rule: #dfe2ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0d10;
+    --surface: #15181d;
+    --text: #e8eaf0;
+    --muted: #9aa0b2;
+    --accent: #7ea2ff;
+    --rule: #2a2e39;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+.lang { color: var(--muted); font-size: 0.92rem; text-align: right; }
+
+.brand { display: flex; align-items: center; gap: 16px; margin: 24px 0 8px; }
+.mark { display: grid; grid-template-columns: repeat(2, 22px); gap: 4px; flex: none; }
+.mark span { width: 22px; height: 22px; border-radius: 7px; }
+.mark .sky { background: linear-gradient(160deg, #8ad8ff, #4fb8f5 45%, #2f98e0); }
+.mark .violet { background: linear-gradient(160deg, #c6b2ff, #9f84fa 45%, #7f62ee); }
+.mark .amber { background: linear-gradient(160deg, #ffd27a, #ffb547 45%, #f29a2e); }
+.mark .empty { background: var(--rule); }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0; }
+.lead { color: var(--muted); font-size: 1.1rem; margin: 4px 0 32px; }
+
+h2 {
+  font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin: 36px 0 12px;
+}
+.card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 20px;
+  padding: 20px; display: flex; gap: 20px; align-items: flex-start;
+}
+.card img { width: 88px; height: 88px; border-radius: 22px; flex: none; }
+.card h3 { margin: 0 0 4px; font-size: 1.25rem; }
+.card p { margin: 0 0 10px; }
+.status { color: var(--muted); font-size: 0.92rem; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.95rem; }
+
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 16px; }
+
+@media (max-width: 520px) {
+  .card { flex-direction: column; }
+  dl { grid-template-columns: 1fr; }
+  dt { margin-top: 8px; }
+}
